@@ -1,7 +1,7 @@
-# notebook
 Running notes - concepts, commands, and code snippets.
 
-#### Contents Overview:
+### Contents Overview:
+---
 
 *  **Arch Linux** - minor configuration changes and brief "how-to" snippets for Arch Linux. See [dotfiles repo](https://github.com/tnballo/dotfiles) for more detail.
 
