@@ -71,10 +71,10 @@
 * **Splitting** - since allocated space might be smaller than free space, we might want to split a block. Fill the first portion of the block to satisfy the request, then convert the remainder into a new free block.
 
     * It’s extremely important to **coalesce** blocks, if portions of a split block both become free, we want to ensure that those contiguous portions are coalesced into a single free block. Otherwise the allocator will fail to satisfy requests it has enough space for.
-   
-           * **Immediate Coalescing** - coalesce each time free is called.
+
+       * **Immediate Coalescing** - coalesce each time free is called.
         
-           * **Deferred Coalescing **- try to improve free performance by deferring coalescing until a later time, such as when you scan free lists for ```malloc``` requests or when external fragmentation reaches a threshold.
+       * **Deferred Coalescing**- try to improve free performance by deferring coalescing until a later time, such as when you scan free lists for ```malloc``` requests or when external fragmentation reaches a threshold.
 
 * **Boundary tags** - replicate the header block at the end of a block, creating a footer. This requires extra space but allows us to traverse the “list” backwards - given a pointer to the header of any block, looking one word back gives the size and allocation status of the previous block. This is important for coalescing.
 
@@ -82,7 +82,7 @@
 
     * Optimization: since footers are only needed in coalescing, only use footers for free blocks, not allocated blocks. This reduces internal fragmentation. We can use one of the 3 free bits (assuming 8-byte aligned blocks) in any given block to store the allocation status of the previous block, so we can still tell if a previous block is allocated/free whether or not it has a footer.
     
-* **Segregated list in practice **  - each class of block sizes has it’s own free list, can be a specific size or a range of sizes. Typically you’d use single byte increments for the first couple of sizes, and power of 2 range classes beyond that.
+* **Segregated list in practice**  - each class of block sizes has it’s own free list, can be a specific size or a range of sizes. Typically you’d use single byte increments for the first couple of sizes, and power of 2 range classes beyond that.
 
     * **Example allocator design** - for high throughput (log time for power-of-two classes) and good memory utilization, first fit search of segregated lists approximates a best-fit search of the entire heap. Dedicated (non-range) block sizes are best fit.
     
