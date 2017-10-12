@@ -1,0 +1,44 @@
+# Miscellaneous Notes
+
+**References:**
+ 
+1 . ["Why do Windows functions all begin with a pointless MOV EDI, EDI instruction?” by Raymond Chen](https://blogs.msdn.microsoft.com/oldnewthing/20110921-00/?p=9583)
+
+
+### Hot-patching in Windows Binaries
+---
+
+* The ```/hotpatch``` [compiler flag](https://msdn.microsoft.com/en-us/library/ms173507.aspx) ensures that every function starts with a 2 byte NOP (ex. ```mov edi, edi```) that is preceded by an additional 5 bytes of NOP slack space (7 total bytes of NOP). 
+
+* During normal operation a function call jumps into those 2 NOP bytes and then slides into the actual code, executing all 7 bytes of NOP on every entry would be wasteful (by comparison the 2 byte ```mov edi, edi``` is only 1 clock cycle, 1 pipe).
+
+* Should we need to hook (hijack and redirect) a function call, that 2 byte entry can be replaced with a jump. However only small relative jumps can be encoded in 2 bytes. Arbitrary jumps can be encoded with 5 bytes, hence the preceding padding.
+
+* Control flow is re-directed to a hook by patching in a small offset jump backwards (replacing the 2 byte NOP), the target of which is a patched-in jump to the hooked function address (replacement of the 5 byte NOP). This can all be done at runtime, hence "hot-patching".
+
+* 2 byte writes are atomic given the register size of most architectures, which is why this works cleanly at runtime. A more generic approach would be overwriting the first 5 bytes in any function with a jump target, and making sure the target destination starts with the same 5 bytes that were overwritten (preserve the function prologue/functionality). But this introduces race conditions, if 5 bytes can't be written atomically than a thread may start executing instructions are they are are being overwritten.
+
+### Python Hex/Float Conversion
+---
+
+Float to little-endian hex string:
+
+```
+>>> import struct
+>>> float_val = 13.37
+>>> struct.pack("<f", float_val).encode('hex')
+'85eb5541'
+
+```
+
+Little-endian hex string to float:
+
+```
+>>> hex_const_str = '85eb5541'
+>>> struct.unpack('<f', hex_const_str.decode('hex'))[0]
+13.369999885559082
+
+```
+
+```struct``` library [docs here](https://docs.python.org/2/library/struct.html).
+    
