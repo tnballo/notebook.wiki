@@ -16,7 +16,7 @@
 
 * Control flow is re-directed to a hook by patching in a small offset jump backwards (replacing the 2 byte NOP), the target of which is a patched-in jump to the hooked function address (replacement of the 5 byte NOP). This can all be done at runtime, hence "hot-patching".
 
-* 2 byte writes are atomic given the register size of most architectures, which is why this works cleanly at runtime. A more generic approach would be overwriting the first 5 bytes in any function with a jump target, and making sure the target destination starts with the same 5 bytes that were overwritten (preserve the function prologue/functionality). But this introduces race conditions, if 5 bytes can't be written atomically than a thread may start executing instructions are they are are being overwritten.
+* 2 byte writes are atomic given the register size of most architectures, which is why this works cleanly at runtime. A more generic approach would be overwriting the first 5 bytes in any function with a jump target, and making sure the target destination starts with the same 5 bytes that were overwritten (preserve the function prologue/functionality). But this introduces race conditions, if 5 bytes can't be written atomically than a thread may start executing instructions as they are being overwritten.
 
 ### Python Hex/Float Conversion
 ---
