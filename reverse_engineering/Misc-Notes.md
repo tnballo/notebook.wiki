@@ -23,7 +23,7 @@
 
 Float to little-endian hex string:
 
-```
+```python
 >>> import struct
 >>> float_val = 13.37
 >>> struct.pack("<f", float_val).encode('hex')
@@ -33,7 +33,7 @@ Float to little-endian hex string:
 
 Little-endian hex string to float:
 
-```
+```python
 >>> hex_const_str = '85eb5541'
 >>> struct.unpack('<f', hex_const_str.decode('hex'))[0]
 13.369999885559082
