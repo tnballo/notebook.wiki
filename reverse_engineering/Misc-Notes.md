@@ -1,5 +1,3 @@
-# Miscellaneous Notes
-
 **References:**
  
 1 . ["Why do Windows functions all begin with a pointless MOV EDI, EDI instruction?” by Raymond Chen](https://blogs.msdn.microsoft.com/oldnewthing/20110921-00/?p=9583)

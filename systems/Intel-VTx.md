@@ -1,5 +1,3 @@
-# Intel VT-x Fundamentals
-
 **References:**
 
 1. ["Intel’s Virtualization Extensions (VT-x): So you want to build a hypervisor?” by Jacob I. Torrey](http://www.cs.dartmouth.edu/~sergey/cs108/2014/TorreyGuestLecture-Hypervors.pdf), see [lecture video](https://www.youtube.com/watch?v=FSw8Ff1SFLM)

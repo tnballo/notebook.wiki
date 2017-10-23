@@ -1,6 +1,6 @@
-# Virtual Memory Concepts
+**References:**
 
-**Source:** Bryant, Randal E, and David R. O'Hallaron. *Computer Systems: A Programmer's Perspective*. Pearson, 2015. Print.
+1. Bryant, Randal E, and David R. O'Hallaron. *Computer Systems: A Programmer's Perspective*. Pearson, 2015. Print.
 
 ###  Virtual Memory in General
 ---

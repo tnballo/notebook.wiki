@@ -1,5 +1,3 @@
-# Miscellaneous Tweaks for Arch Linux
-
 Random, bite-sized configuration changes for a better Arch experience.
 
 ### Optimize pacman's mirrorlist

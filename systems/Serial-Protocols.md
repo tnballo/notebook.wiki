@@ -1,5 +1,3 @@
-# Serial Protocols
-
 **References:**
 
 1. [Sparkfun - Serial Communication](https://learn.sparkfun.com/tutorials/serial-communication)

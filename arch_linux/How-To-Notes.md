@@ -1,5 +1,3 @@
-# "How-To" Instructions for Misc Tasks on Arch Linux
-
 Reference for those little tasks that are just uncommon enough to forget the steps involved.
 
 ### Mount a USB drive

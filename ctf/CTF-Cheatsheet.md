@@ -1,5 +1,3 @@
-# Capture The Flag Cheatsheet
-
 Example commands to aid in solving CTF problems.
 
 ## Binary Exploitation
