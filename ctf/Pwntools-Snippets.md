@@ -1,4 +1,4 @@
-Code snippets for useful performing useful tasks using the [pwntools CTF framework](https://github.com/Gallopsled/pwntools). API documentation [here](https://docs.pwntools.com/en/stable/). Great tutorial documentation [here](https://github.com/Gallopsled/pwntools-tutorial).
+Code snippets performing useful tasks using the [pwntools CTF framework](https://github.com/Gallopsled/pwntools). API documentation [here](https://docs.pwntools.com/en/stable/). Great tutorial documentation [here](https://github.com/Gallopsled/pwntools-tutorial).
 
 #### Connect to a remote server through a local SOCKS proxy
 ---
