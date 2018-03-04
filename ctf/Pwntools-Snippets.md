@@ -1,6 +1,6 @@
 Code snippets performing useful tasks using the [pwntools CTF framework](https://github.com/Gallopsled/pwntools). API documentation [here](https://docs.pwntools.com/en/stable/). Great tutorial documentation [here](https://github.com/Gallopsled/pwntools-tutorial).
 
-#### Debug an exploit with GDB
+#### Debug an exploit with gdb
 ---
 
 ```python
@@ -19,22 +19,22 @@ gdb.attach(target_binary, '''
 target_binary.interactive()
 ```
 
-#### Extract symbol info from an ELF
+#### Extract addresses from an ELF by symbol name 
 ---
 
 ```python
-# Read libc offsets
+# Read libc addrs
 libc = ELF('libc.so.6')
-puts_offset = libc.symbols['puts']
-system_offset = libc.symbols['system']
-binsh_offset = libc.search('/bin/sh').next()
+puts_addr = libc.symbols['puts']
+system_addr = libc.symbols['system']
+binsh_addr = libc.search('/bin/sh').next()
 
 # Read a GOT entry
 target_binary = ELF('./vuln_binary')
 puts_got_val = unpack(target_binary.read(target_binary.symbols['got.puts'], 4)
 ```
 
-#### Generate a format string exploit string for arbitrary write
+#### Generate a format string exploit for arbitrary write
 ---
 
 ```python
