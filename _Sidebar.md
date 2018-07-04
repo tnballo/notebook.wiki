@@ -11,7 +11,6 @@
 
 **CTF**
 
-* [[ CTF Cheatsheet ]]
 * [[ Pwntools Snippets ]]
 * [ptrace_interpose.c](https://github.com/tnballo/notebook/blob/master/wiki_supporting_files/ctf/ptrace_interpose.c)
 * [socks_connect.sh](https://github.com/tnballo/notebook/blob/master/wiki_supporting_files/ctf/socks_connect.sh)
