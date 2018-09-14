@@ -16,8 +16,21 @@
 
 * 2 byte writes are atomic given the register size of most architectures, which is why this works cleanly at runtime. A more generic approach would be overwriting the first 5 bytes in any function with a jump target, and making sure the target destination starts with the same 5 bytes that were overwritten (preserve the function prologue/functionality). But this introduces race conditions, if 5 bytes can't be written atomically than a thread may start executing instructions as they are being overwritten.
 
-### Python Hex/Float Conversion
+### Python REPL Unit Conversion
 ---
+
+ASCII/hex/decimal:
+
+```python
+>>> hex(70)
+'0x46'
+>>> 0x46
+70
+>>> chr(0x46)
+'F'
+>>> ord('F')
+70
+```
 
 Float to little-endian hex string:
 
@@ -26,7 +39,6 @@ Float to little-endian hex string:
 >>> float_val = 13.37
 >>> struct.pack("<f", float_val).encode('hex')
 '85eb5541'
-
 ```
 
 Little-endian hex string to float:
@@ -35,8 +47,7 @@ Little-endian hex string to float:
 >>> hex_const_str = '85eb5541'
 >>> struct.unpack('<f', hex_const_str.decode('hex'))[0]
 13.369999885559082
-
 ```
 
-```struct``` library [docs here](https://docs.python.org/2/library/struct.html).
-    
+* ```struct``` library [docs here](https://docs.python.org/2/library/struct.html).
+* ASCII/hex/decimal table in man page (`man ascii`).
