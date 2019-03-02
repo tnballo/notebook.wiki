@@ -50,4 +50,12 @@ Reference for those little tasks that are just uncommon enough to forget the ste
 3. Set new timezone:
 
     * ```timedatectl set-timezone Zone/SubZone```
-    
+
+### Record screen to GIF
+---
+
+Recording duration in seconds:
+
+```
+byzanz-record --duration=30 my_screen_thirty_sec.gif 2>/dev/null & clear
+```
