@@ -1,9 +1,9 @@
 [[ Home ]]
 
-**Arch Linux**
+**Linux**
 
 * [[ How To Notes ]]
-* [[ Misc Tweaks ]]
+* [[ Arch Misc Tweaks ]]
 
 **Security**
 
