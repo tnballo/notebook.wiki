@@ -22,7 +22,7 @@
 
 **Reverse Engineering**
 
-* [[ Practical Malware Analysis Notes ]]
+* [[ Book Notes: Practical Malware Analysis ]]
 * [[ Misc Notes ]]
 
 **Systems**
@@ -36,3 +36,4 @@
 **Development**
 
 * [[ Bash Snippets ]]
+* [[ Book Notes: A Tour of C++ ]]
