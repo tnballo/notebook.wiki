@@ -2,6 +2,24 @@
 
 1 . ["Why do Windows functions all begin with a pointless MOV EDI, EDI instruction?” by Raymond Chen](https://blogs.msdn.microsoft.com/oldnewthing/20110921-00/?p=9583)
 
+### ARM's Default IVT Entries
+---
+
+* ARM Interrupt Vector Table (IVT) entries are interrupt handler addresses. The table is indexed by interrupt number.
+
+* RTOSs use a default value of `0xEAFFFFFE` for table entries. This encodes `b #0` - an infinite spin loop (unconditional branch to current PC). This default allows the following error recovery sequence:
+
+    * Unsupported interrupt is fired, indexing into IVT hits the default entry. CPU enters infinite spin loop.
+
+    * Code to mask/block interrupts has not run, as no handler has yet been executed.
+
+    * Watchdog timer (typically private on-chip peripheral, not external off-chip component) fires while CPU is spinning, sending RESET interrupt.
+
+    * System is reset to a (theoretically) good state in a finite and fixed amount of time. Ideally, the unsupported interrupt won't be raised again.
+
+* An IVT's entries can be populated during boot, replacing most or all defaults with handler addresses.
+
+    * See function `early_trap_init()` in the Linux kernel.
 
 ### Hot-patching in Windows Binaries
 ---
