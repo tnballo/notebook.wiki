@@ -9,7 +9,7 @@ set -ue
 ---
 
 ```bash
-[ "$UID" -eq 0] || exec sudo "$0" "$@"
+[ "$UID" -eq 0 ] || exec sudo "$0" "$@"
 ```
 
 #### Run script from it's home dir regardless of caller dir
@@ -49,6 +49,12 @@ eval "${CMD_ARR[@]}"
 
 ```bash
 MY_VAR=$(wget $MY_URL -q --show-progress -O -)
+```
+#### If env var not set, use default
+---
+
+```bash
+PROJ_BUILD_DIR=${PROJ_BUILD_DIR:-"/abs/path/to/build/dir"}
 ```
 
 #### Check for command binary
